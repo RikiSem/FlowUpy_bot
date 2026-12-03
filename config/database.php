@@ -44,6 +44,26 @@ return [
             'transaction_mode' => 'DEFERRED',
         ],
 
+        'mainDB' => [
+            'driver' => 'mysql',
+            'url' => env('DB_URL'),
+            'host' => env('MAIN_DB_HOST', '127.0.0.1'),
+            'port' => env('MAIN_DB_PORT', '3306'),
+            'database' => env('MAIN_DB_DATABASE', 'laravel'),
+            'username' => env('MAIN_DB_USERNAME', 'root'),
+            'password' => env('MAIN_DB_PASSWORD', ''),
+            'unix_socket' => env('DB_SOCKET', ''),
+            'charset' => env('DB_CHARSET', 'utf8mb4'),
+            'collation' => env('DB_COLLATION', 'utf8mb4_unicode_ci'),
+            'prefix' => '',
+            'prefix_indexes' => true,
+            'strict' => true,
+            'engine' => null,
+            'options' => extension_loaded('pdo_mysql') ? array_filter([
+                Mysql::ATTR_SSL_CA => env('MYSQL_ATTR_SSL_CA'),
+            ]) : [],
+        ],
+
         'mysql' => [
             'driver' => 'mysql',
             'url' => env('DB_URL'),
